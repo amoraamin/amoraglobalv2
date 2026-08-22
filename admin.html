@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Admin — Amora Global Distributor</title>
+<link rel="icon" type="image/png" href="assets/amora-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="assets/products.js"></script>
+<style>
+  :root{
+    --navy-950:#0a1c2e; --navy-900:#0f2942;
+    --ink-900:#0f2942; --ink-600:#4a5c6b; --ink-400:#8a959c;
+    --paper-50:#ffffff; --paper-100:#eef6f3; --line:#e1ece7;
+    --blue-600:#1f6fb2; --teal-500:#2a9d92; --green-600:#2e9e5b;
+    --grad-brand: linear-gradient(100deg, var(--blue-600), var(--teal-500) 55%, var(--green-600));
+    --grad-brand-deep: linear-gradient(120deg, #123f66 0%, #1c6b63 52%, #1f6b3f 100%);
+    --danger:#c2452f;
+    --font-body:'Inter', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--paper-100); color:var(--ink-900); font-family:var(--font-body); line-height:1.55;}
+  img,svg{display:block; max-width:100%;}
+  h1,h2,h3{margin:0; font-weight:800; letter-spacing:-0.01em;}
+  p{margin:0;}
+  .hidden{display:none !important;}
+
+  /* ---------- LOGIN GATE ---------- */
+  #loginScreen{
+    min-height:100vh; display:flex; align-items:center; justify-content:center;
+    background:var(--grad-brand-deep); padding:24px;
+  }
+  .login-card{
+    background:#fff; border-radius:18px; padding:40px 36px; max-width:360px; width:100%;
+    box-shadow:0 30px 60px rgba(0,0,0,0.3); text-align:center;
+  }
+  .login-card img{height:64px; margin:0 auto 18px;}
+  .login-card h1{font-size:19px; margin-bottom:6px;}
+  .login-card p.sub{font-size:13.5px; color:var(--ink-600); margin-bottom:22px;}
+  .login-card input{
+    width:100%; padding:12px 14px; border-radius:10px; border:1.5px solid var(--line);
+    font-family:var(--font-body); font-size:14.5px; margin-bottom:14px;
+  }
+  .login-card input:focus{outline:none; border-color:var(--teal-500);}
+  .login-error{color:var(--danger); font-size:12.5px; margin-bottom:12px; min-height:16px;}
+
+  /* ---------- BUTTONS ---------- */
+  .btn{
+    font-family:var(--font-body); font-weight:600; font-size:13.5px; letter-spacing:0.01em;
+    padding:11px 22px; border-radius:999px; border:1.5px solid var(--navy-900); cursor:pointer;
+    text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    transition:transform .15s, box-shadow .2s, background .2s, color .2s;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-brand{background:var(--grad-brand); color:#fff; border-color:transparent; box-shadow:0 6px 16px rgba(31,111,178,0.25);}
+  .btn-outline{background:transparent; color:var(--navy-900); border:1.5px solid var(--line);}
+  .btn-outline:hover{border-color:var(--teal-500); color:var(--teal-500);}
+  .btn-danger{background:transparent; color:var(--danger); border:1.5px solid #f0d3cc;}
+  .btn-danger:hover{background:#fbeeea;}
+  .btn-ghost{background:transparent; color:var(--ink-600); border:1.5px solid var(--line); width:34px; height:34px; padding:0; border-radius:8px;}
+  .btn-ghost:hover{border-color:var(--teal-500); color:var(--teal-500);}
+  .btn-sm{padding:8px 16px; font-size:12.5px;}
+  .btn[disabled]{opacity:0.35; cursor:default; transform:none;}
+
+  /* ---------- LAYOUT ---------- */
+  #app{max-width:1080px; margin:0 auto; padding:0 24px 80px;}
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:18px 0; margin-bottom:8px; flex-wrap:wrap;
+  }
+  .topbar .brand{display:flex; align-items:center; gap:12px;}
+  .topbar .brand img{height:44px;}
+  .topbar .brand span{font-weight:800; font-size:15px;}
+  .topbar .actions{display:flex; gap:10px; flex-wrap:wrap;}
+
+  .notice{
+    background:#fff; border:1px solid var(--line); border-left:4px solid var(--teal-500);
+    border-radius:10px; padding:16px 18px; font-size:13.5px; color:var(--ink-600); margin-bottom:28px;
+  }
+  .notice strong{color:var(--navy-950);}
+
+  .panel{background:#fff; border:1px solid var(--line); border-radius:16px; padding:26px; margin-bottom:24px;}
+  .panel-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; gap:12px; flex-wrap:wrap;}
+  .panel-head h2{font-size:17px;}
+
+  /* ---------- PRODUCT LIST ---------- */
+  .prod-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px;}
+  .prod-card{border:1px solid var(--line); border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:10px;}
+  .prod-card .thumb{
+    aspect-ratio:4/3; border-radius:10px; overflow:hidden; background:var(--paper-100);
+    display:flex; align-items:center; justify-content:center; color:var(--ink-400); position:relative;
+  }
+  .prod-card .thumb img{width:100%; height:100%; object-fit:cover;}
+  .prod-card .badge-pill{
+    position:absolute; top:8px; left:8px; background:#ffd23f; color:#3a2a05; font-size:10px; font-weight:700;
+    padding:3px 9px; border-radius:4px; text-transform:uppercase;
+  }
+  .prod-card .kicker{font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--teal-500);}
+  .prod-card h3{font-size:16px;}
+  .prod-card .price{font-size:13px; font-weight:700; color:var(--danger);}
+  .prod-card .price.enquire{color:var(--teal-500); text-transform:uppercase; font-size:11px; letter-spacing:0.04em;}
+  .prod-card .meta{font-size:12px; color:var(--ink-600); display:flex; gap:10px;}
+  .prod-card .row-actions{display:flex; gap:8px; margin-top:auto; padding-top:10px; border-top:1px solid var(--line); flex-wrap:wrap;}
+  .empty-state{padding:40px 20px; text-align:center; color:var(--ink-600); font-size:14px;}
+
+  /* ---------- PESAN MASUK ---------- */
+  .msg-item{
+    border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:12px;
+    display:flex; flex-direction:column; gap:8px;
+  }
+  .msg-item.unread{border-left:3px solid var(--teal-500); background:#f7fdfc;}
+  .msg-head{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;}
+  .msg-head .who{font-weight:700; font-size:14.5px;}
+  .msg-head .who span{font-weight:500; color:var(--ink-600); font-size:12.5px;}
+  .msg-head .when{font-size:11.5px; color:var(--ink-400); white-space:nowrap;}
+  .msg-meta{font-size:12.5px; color:var(--ink-600); display:flex; gap:14px; flex-wrap:wrap;}
+  .msg-body{font-size:14px; color:var(--ink-900); background:var(--paper-100); border-radius:8px; padding:10px 12px;}
+  .msg-actions{display:flex; gap:8px; flex-wrap:wrap;}
+
+  /* ---------- FORM ---------- */
+  #formPanel{display:none;}
+  #formPanel.open{display:block;}
+  .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  .field{margin-bottom:4px;}
+  .field.full{grid-column:1 / -1;}
+  .field label{display:block; font-size:12.5px; font-weight:700; margin-bottom:7px; color:var(--navy-900);}
+  .field .hint{font-size:11.5px; color:var(--ink-400); margin-top:5px;}
+  .field input[type="text"], .field input[type="number"], .field input[type="url"], .field textarea{
+    width:100%; padding:11px 13px; border-radius:9px; border:1.5px solid var(--line);
+    font-family:var(--font-body); font-size:14px; background:#fff; color:var(--ink-900);
+  }
+  .field textarea{min-height:76px; resize:vertical;}
+  .field input:focus, .field textarea:focus{outline:none; border-color:var(--teal-500);}
+  .radio-group{display:flex; gap:18px; padding:10px 2px;}
+  .radio-group label{display:flex; align-items:center; gap:7px; font-size:13.5px; font-weight:500; color:var(--ink-900); cursor:pointer;}
+  .thumb-preview{
+    width:100%; aspect-ratio:4/3; border-radius:10px; border:1.5px dashed var(--line); background:var(--paper-100);
+    display:flex; align-items:center; justify-content:center; overflow:hidden; margin-top:8px; color:var(--ink-400); font-size:12px;
+  }
+  .thumb-preview img{width:100%; height:100%; object-fit:cover;}
+  .photo-upload-row{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:10px;}
+  .form-actions{display:flex; gap:10px; justify-content:flex-end; margin-top:22px; padding-top:20px; border-top:1px solid var(--line); flex-wrap:wrap;}
+
+  /* ---------- EXPORT/IMPORT ---------- */
+  #exportBox{display:none; margin-top:14px;}
+  #exportBox.open{display:block;}
+  #exportBox textarea{
+    width:100%; min-height:140px; font-family:ui-monospace,monospace; font-size:12px;
+    padding:12px; border-radius:10px; border:1.5px solid var(--line); background:var(--paper-100);
+  }
+  .copy-status{font-size:12px; color:var(--teal-500); font-weight:600; margin-left:10px;}
+
+  @media (max-width:640px){
+    .form-grid{grid-template-columns:1fr;}
+    .topbar{flex-direction:column; align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN GATE -->
+<div id="loginScreen">
+  <div class="login-card">
+    <img src="assets/amora-mark.png" alt="Amora Global">
+    <h1>Panel Admin</h1>
+    <p class="sub">PT Amora Global Distributor — kelola katalog produk</p>
+    <div class="login-error" id="loginError"></div>
+    <input type="email" id="loginEmail" placeholder="Email admin" autocomplete="username" style="margin-bottom:10px;">
+    <input type="password" id="loginPassword" placeholder="Kata sandi" autocomplete="current-password">
+    <button class="btn btn-brand" style="width:100%; margin-top:14px;" id="loginBtn">Masuk</button>
+    <p class="sub" id="setupNotice" style="margin-top:16px; display:none;"></p>
+  </div>
+</div>
+
+<!-- ADMIN APP -->
+<div id="app" class="hidden">
+  <div class="topbar">
+    <div class="brand">
+      <img src="assets/amora-mark.png" alt="Amora Global">
+      <span>Panel Admin Katalog</span>
+    </div>
+    <div class="actions">
+      <a class="btn btn-outline btn-sm" href="index.html" target="_blank" rel="noopener">Lihat Situs ↗</a>
+      <button class="btn btn-outline btn-sm" id="logoutBtn">Keluar</button>
+    </div>
+  </div>
+
+  <div class="notice">
+    <strong>Terhubung ke database:</strong> Perubahan yang kamu simpan di sini langsung tersebar otomatis ke semua pengunjung situs publik (real-time, lewat Firebase). <span id="dbStatus" style="font-weight:700;"></span>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2>Pengaturan Kontak</h2>
+      <span id="settingsSaveStatus" style="font-size:12px; color:var(--teal-500); font-weight:600;"></span>
+    </div>
+    <form id="settingsForm">
+      <div class="form-grid">
+        <div class="field">
+          <label for="s_email">Email</label>
+          <input type="text" id="s_email" placeholder="info@amoraglobal.co.id" required>
+        </div>
+        <div class="field">
+          <label for="s_phone">Nomor Telepon / WhatsApp</label>
+          <input type="text" id="s_phone" placeholder="628000000000 (angka saja, tanpa spasi/+)" required>
+          <p class="hint">Dipakai juga sebagai nomor WA tujuan tombol "Pesan Sekarang" untuk produk yang tidak punya nomor khusus.</p>
+        </div>
+        <div class="field full">
+          <label for="s_phoneDisplay">Format Tampilan Nomor Telepon</label>
+          <input type="text" id="s_phoneDisplay" placeholder="+62 800-0000-000">
+        </div>
+        <div class="field full">
+          <label for="s_address">Alamat Gudang</label>
+          <input type="text" id="s_address" placeholder="Jl. Distribusi Raya No. 00, Jakarta, Indonesia" required>
+          <p class="hint">Alamat ini juga dipakai untuk menentukan lokasi pada peta di halaman Kontak.</p>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-brand">Simpan Pengaturan</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2>Pesan Masuk (<span id="msgCount">0</span>)</h2>
+      <span id="msgUnreadBadge" class="hidden" style="font-size:12px; font-weight:700; color:#c2452f;"></span>
+    </div>
+    <p class="hint" style="margin-bottom:16px;">Daftar orang yang mengirim pesan lewat form Kontak di situs, sebelum diarahkan ke WhatsApp.</p>
+    <div id="msgList"></div>
+    <div class="empty-state hidden" id="msgEmptyState">Belum ada pesan masuk.</div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2>Produk (<span id="prodCount">0</span>)</h2>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-outline btn-sm" id="exportBtn">Ekspor Data</button>
+        <button class="btn btn-outline btn-sm" id="resetBtn">Reset ke Default</button>
+        <button class="btn btn-brand btn-sm" id="addBtn">+ Tambah Produk</button>
+      </div>
+    </div>
+
+    <div id="exportBox">
+      <textarea id="exportText" readonly></textarea>
+      <div style="margin-top:10px; display:flex; align-items:center;">
+        <button class="btn btn-outline btn-sm" id="copyBtn">Salin ke Clipboard</button>
+        <span class="copy-status" id="copyStatus"></span>
+      </div>
+    </div>
+
+    <div class="prod-grid" id="prodGrid" style="margin-top:20px;"></div>
+    <div class="empty-state hidden" id="emptyState">Belum ada produk. Klik "Tambah Produk" untuk mulai.</div>
+  </div>
+
+  <div class="panel" id="formPanel">
+    <div class="panel-head">
+      <h2 id="formTitle">Tambah Produk</h2>
+    </div>
+    <form id="prodForm">
+      <input type="hidden" id="f_id">
+      <div class="form-grid">
+        <div class="field">
+          <label for="f_kicker">Kategori (kicker)</label>
+          <input type="text" id="f_kicker" placeholder="Contoh: Leci Kalengan" required>
+        </div>
+        <div class="field">
+          <label for="f_name">Nama Produk</label>
+          <input type="text" id="f_name" placeholder="Contoh: Herring Lychee 567gr" required>
+        </div>
+        <div class="field full">
+          <label for="f_desc">Deskripsi</label>
+          <textarea id="f_desc" placeholder="Deskripsi singkat produk..." required></textarea>
+        </div>
+        <div class="field">
+          <label for="f_badge">Badge Promo (opsional)</label>
+          <input type="text" id="f_badge" placeholder="Contoh: Promo Ekstra — kosongkan jika tidak ada">
+        </div>
+        <div class="field">
+          <label for="f_rating">Rating</label>
+          <input type="number" id="f_rating" min="0" max="5" step="0.1" value="5.0">
+        </div>
+        <div class="field full">
+          <label>Harga</label>
+          <div class="radio-group">
+            <label><input type="radio" name="f_priceMode" value="contact" checked> Hubungi untuk harga</label>
+            <label><input type="radio" name="f_priceMode" value="fixed"> Tampilkan harga tetap</label>
+          </div>
+        </div>
+        <div class="field" id="wrap_contactText">
+          <label for="f_contactText">Teks Ajakan</label>
+          <input type="text" id="f_contactText" placeholder="Hubungi untuk harga">
+        </div>
+        <div class="field hidden" id="wrap_price">
+          <label for="f_price">Harga (Rp)</label>
+          <input type="text" id="f_price" placeholder="Contoh: Rp40.000">
+        </div>
+        <div class="field">
+          <label for="f_location">Lokasi</label>
+          <input type="text" id="f_location" placeholder="Contoh: Jakarta">
+        </div>
+        <div class="field full">
+          <label>Foto Produk</label>
+          <div class="photo-upload-row">
+            <label class="btn btn-outline btn-sm" for="f_photoFile" style="cursor:pointer;">
+              Unggah dari Komputer
+              <input type="file" id="f_photoFile" accept="image/*" class="hidden">
+            </label>
+            <span class="hint" id="photoUploadStatus">JPG/PNG, otomatis dikompres — maks. sekitar 700 KB.</span>
+          </div>
+          <p class="hint">Atau tempel link foto (URL) di bawah ini kalau fotonya sudah di-hosting di tempat lain:</p>
+          <input type="url" id="f_photo" placeholder="https://... (kosongkan untuk placeholder)">
+          <div class="thumb-preview" id="photoPreview">Belum ada foto</div>
+        </div>
+        <div class="field">
+          <label for="f_waNumber">Nomor WhatsApp Khusus (opsional)</label>
+          <input type="text" id="f_waNumber" placeholder="Kosongkan untuk pakai nomor utama toko">
+        </div>
+        <div class="field full">
+          <label for="f_waMessage">Template Pesan WhatsApp</label>
+          <input type="text" id="f_waMessage" placeholder="Halo Amora Global, saya ingin memesan {nama}">
+          <p class="hint">Gunakan <code>{nama}</code> — akan otomatis diganti dengan nama produk.</p>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-outline" id="cancelFormBtn">Batal</button>
+        <button type="submit" class="btn btn-brand">Simpan Produk</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script type="module">
+  import {
+    firebaseReady, listenProducts, addProduct, updateProduct, deleteProduct, swapOrder,
+    amoraWaLink, loginAdmin, logoutAdmin, watchAuth, getNextOrderValue
+  } from './assets/firebase-products.js';
+  import { listenSettings, updateSettings } from './assets/firebase-settings.js';
+  import { listenMessages, markMessageRead, deleteMessage } from './assets/firebase-messages.js';
+
+  const loginScreen = document.getElementById('loginScreen');
+  const app = document.getElementById('app');
+  const loginBtn = document.getElementById('loginBtn');
+  const loginEmail = document.getElementById('loginEmail');
+  const loginPassword = document.getElementById('loginPassword');
+  const loginError = document.getElementById('loginError');
+  const setupNotice = document.getElementById('setupNotice');
+  const dbStatus = document.getElementById('dbStatus');
+
+  if(!firebaseReady){
+    setupNotice.style.display = 'block';
+    setupNotice.innerHTML = '⚠️ Firebase belum dikonfigurasi. Isi <code>assets/firebase-config.js</code> dengan konfigurasi project Firebase Anda terlebih dahulu.';
+    loginBtn.disabled = true;
+    dbStatus.textContent = '(belum terhubung)';
+    dbStatus.style.color = '#c2452f';
+  } else {
+    dbStatus.textContent = '(terhubung)';
+    dbStatus.style.color = '#2a9d92';
+  }
+
+  async function tryLogin(){
+    loginError.textContent = '';
+    try{
+      await loginAdmin(loginEmail.value.trim(), loginPassword.value);
+    }catch(err){
+      loginError.textContent = 'Login gagal: email atau kata sandi salah.';
+    }
+  }
+  loginBtn.addEventListener('click', tryLogin);
+  loginPassword.addEventListener('keydown', e => { if(e.key === 'Enter') tryLogin(); });
+
+  document.getElementById('logoutBtn').addEventListener('click', () => {
+    logoutAdmin();
+  });
+
+  watchAuth((user) => {
+    if(user){
+      loginScreen.classList.add('hidden');
+      app.classList.remove('hidden');
+      startListening();
+      startListeningSettings();
+      startListeningMessages();
+    }else{
+      loginScreen.classList.remove('hidden');
+      app.classList.add('hidden');
+      if(unsubscribe){ unsubscribe(); unsubscribe = null; }
+      if(unsubscribeSettings){ unsubscribeSettings(); unsubscribeSettings = null; }
+      if(unsubscribeMessages){ unsubscribeMessages(); unsubscribeMessages = null; }
+    }
+  });
+
+  // ---------- PENGATURAN KONTAK (real-time dari Firestore) ----------
+  let unsubscribeSettings = null;
+  const settingsForm = document.getElementById('settingsForm');
+  const s_email = document.getElementById('s_email');
+  const s_phone = document.getElementById('s_phone');
+  const s_phoneDisplay = document.getElementById('s_phoneDisplay');
+  const s_address = document.getElementById('s_address');
+  const settingsSaveStatus = document.getElementById('settingsSaveStatus');
+  let settingsLoadedOnce = false;
+
+  function startListeningSettings(){
+    if(unsubscribeSettings) return;
+    unsubscribeSettings = listenSettings((data) => {
+      // Jangan timpa input yang sedang diketik user kalau ini bukan pemuatan pertama
+      // dan formnya sedang difokus.
+      if(!data) return;
+      if(settingsLoadedOnce && document.activeElement && settingsForm.contains(document.activeElement)) return;
+      s_email.value = data.email || '';
+      s_phone.value = data.phone || '';
+      s_phoneDisplay.value = data.phoneDisplay || '';
+      s_address.value = data.address || '';
+      settingsLoadedOnce = true;
+    });
+  }
+
+  settingsForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const submitBtn = settingsForm.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    try{
+      await updateSettings({
+        email: s_email.value.trim(),
+        phone: s_phone.value.trim().replace(/[^0-9]/g,''),
+        phoneDisplay: s_phoneDisplay.value.trim(),
+        address: s_address.value.trim()
+      });
+      settingsSaveStatus.textContent = 'Tersimpan ✓';
+      setTimeout(() => settingsSaveStatus.textContent = '', 2500);
+    }catch(err){
+      alert('Gagal menyimpan pengaturan: ' + err.message);
+    }finally{
+      submitBtn.disabled = false;
+    }
+  });
+
+  // ---------- PESAN MASUK (real-time dari Firestore) ----------
+  let unsubscribeMessages = null;
+  let messages = [];
+  const msgList = document.getElementById('msgList');
+  const msgEmptyState = document.getElementById('msgEmptyState');
+  const msgCount = document.getElementById('msgCount');
+  const msgUnreadBadge = document.getElementById('msgUnreadBadge');
+
+  function formatMsgDate(ts){
+    if(!ts || typeof ts.toDate !== 'function') return 'Baru saja';
+    const d = ts.toDate();
+    return d.toLocaleDateString('id-ID', { day:'numeric', month:'short', year:'numeric' }) + ' · ' +
+           d.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
+  }
+
+  function renderMessages(){
+    msgCount.textContent = messages.length;
+    const unread = messages.filter(m => !m.read).length;
+    if(unread > 0){
+      msgUnreadBadge.textContent = unread + ' belum dibaca';
+      msgUnreadBadge.classList.remove('hidden');
+    }else{
+      msgUnreadBadge.classList.add('hidden');
+    }
+    if(messages.length === 0){
+      msgList.innerHTML = '';
+      msgEmptyState.classList.remove('hidden');
+      return;
+    }
+    msgEmptyState.classList.add('hidden');
+    msgList.innerHTML = messages.map((m, i) => {
+      const waHref = m.telepon
+        ? 'https://wa.me/' + String(m.telepon).replace(/[^0-9]/g,'') + '?text=' + encodeURIComponent('Halo ' + (m.nama||'') + ', terima kasih sudah menghubungi Amora Global.')
+        : '';
+      return ''
+        + '<div class="msg-item ' + (m.read ? '' : 'unread') + '">'
+        + '  <div class="msg-head">'
+        + '    <div class="who">' + escapeHtml(m.nama || '(tanpa nama)') + (m.perusahaan ? ' <span>— ' + escapeHtml(m.perusahaan) + '</span>' : '') + '</div>'
+        + '    <div class="when">' + formatMsgDate(m.createdAt) + '</div>'
+        + '  </div>'
+        + '  <div class="msg-meta">'
+        + (m.telepon ? '<span>📞 ' + escapeHtml(m.telepon) + '</span>' : '')
+        + (m.email ? '<span>✉️ ' + escapeHtml(m.email) + '</span>' : '')
+        + '  </div>'
+        + '  <div class="msg-body">' + escapeHtml(m.pesan || '') + '</div>'
+        + '  <div class="msg-actions">'
+        + (waHref ? '    <a class="btn btn-outline btn-sm" href="'+waHref+'" target="_blank" rel="noopener">Balas via WhatsApp</a>' : '')
+        + '    <button class="btn btn-outline btn-sm" data-act="toggleread" data-i="'+i+'">'+(m.read ? 'Tandai Belum Dibaca' : 'Tandai Dibaca')+'</button>'
+        + '    <button class="btn btn-danger btn-sm" data-act="delmsg" data-i="'+i+'">Hapus</button>'
+        + '  </div>'
+        + '</div>';
+    }).join('');
+  }
+
+  msgList.addEventListener('click', async (e) => {
+    const btn = e.target.closest('button[data-act]');
+    if(!btn) return;
+    const i = parseInt(btn.dataset.i, 10);
+    const m = messages[i];
+    if(btn.dataset.act === 'toggleread'){
+      await markMessageRead(m.id, !m.read);
+    }
+    if(btn.dataset.act === 'delmsg'){
+      if(confirm('Hapus pesan dari "'+(m.nama||'ini')+'"?')){
+        await deleteMessage(m.id);
+      }
+    }
+  });
+
+  function startListeningMessages(){
+    if(unsubscribeMessages) return;
+    unsubscribeMessages = listenMessages((list) => {
+      messages = list;
+      renderMessages();
+    });
+  }
+
+  // ---------- DATA PRODUK (real-time dari Firestore) ----------
+  let products = [];
+  let unsubscribe = null;
+
+  function startListening(){
+    if(unsubscribe) return;
+    unsubscribe = listenProducts((list) => {
+      products = list;
+      renderList();
+    });
+  }
+
+  // ---------- RENDER LIST ----------
+  const prodGrid = document.getElementById('prodGrid');
+  const emptyState = document.getElementById('emptyState');
+  const prodCount = document.getElementById('prodCount');
+
+  function escapeHtml(str){
+    return String(str == null ? '' : str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+  }
+
+  function renderList(){
+    prodCount.textContent = products.length;
+    if(products.length === 0){
+      prodGrid.innerHTML = '';
+      emptyState.classList.remove('hidden');
+      return;
+    }
+    emptyState.classList.add('hidden');
+    prodGrid.innerHTML = products.map((p, i) => {
+      const thumb = p.photo
+        ? '<img src="'+escapeHtml(p.photo)+'" alt="">'
+        : '<span style="font-size:12px;">Belum ada foto</span>';
+      const badge = p.badge ? '<span class="badge-pill">'+escapeHtml(p.badge)+'</span>' : '';
+      const priceLine = (p.priceMode === 'fixed' && p.price)
+        ? '<p class="price">'+escapeHtml(p.price)+'</p>'
+        : '<p class="price enquire">'+escapeHtml(p.contactText || 'Hubungi untuk harga')+'</p>';
+      return ''
+        + '<div class="prod-card">'
+        + '  <div class="thumb">'+badge+thumb+'</div>'
+        + '  <p class="kicker">'+escapeHtml(p.kicker)+'</p>'
+        + '  <h3>'+escapeHtml(p.name)+'</h3>'
+        + priceLine
+        + '  <div class="meta"><span>★ '+escapeHtml(p.rating || '5.0')+'</span><span>'+escapeHtml(p.location || '')+'</span></div>'
+        + '  <div class="row-actions">'
+        + '    <button class="btn btn-ghost" title="Naik" data-act="up" data-i="'+i+'" '+(i===0?'disabled':'')+'>&uarr;</button>'
+        + '    <button class="btn btn-ghost" title="Turun" data-act="down" data-i="'+i+'" '+(i===products.length-1?'disabled':'')+'>&darr;</button>'
+        + '    <button class="btn btn-outline btn-sm" data-act="edit" data-i="'+i+'">Edit</button>'
+        + '    <button class="btn btn-danger btn-sm" data-act="del" data-i="'+i+'">Hapus</button>'
+        + '  </div>'
+        + '</div>';
+    }).join('');
+  }
+
+  prodGrid.addEventListener('click', async (e) => {
+    const btn = e.target.closest('button[data-act]');
+    if(!btn) return;
+    const i = parseInt(btn.dataset.i, 10);
+    const act = btn.dataset.act;
+    if(act === 'edit'){ openForm(products[i]); }
+    if(act === 'del'){
+      if(confirm('Hapus produk "'+products[i].name+'"?')){
+        await deleteProduct(products[i].id);
+      }
+    }
+    if(act === 'up' && i > 0){
+      await swapOrder(products[i], products[i-1]);
+    }
+    if(act === 'down' && i < products.length - 1){
+      await swapOrder(products[i], products[i+1]);
+    }
+  });
+
+  // ---------- FORM ----------
+  const formPanel = document.getElementById('formPanel');
+  const prodForm = document.getElementById('prodForm');
+  const formTitle = document.getElementById('formTitle');
+  const wrapPrice = document.getElementById('wrap_price');
+  const wrapContactText = document.getElementById('wrap_contactText');
+  const photoInput = document.getElementById('f_photo');
+  const photoPreview = document.getElementById('photoPreview');
+  const photoFileInput = document.getElementById('f_photoFile');
+  const photoUploadStatus = document.getElementById('photoUploadStatus');
+  const photoUploadStatusDefault = photoUploadStatus.textContent;
+
+  // Kompres foto di browser (resize + JPEG) supaya muat disimpan langsung
+  // di Firestore (batas ukuran dokumen 1 MB) — gratis, tanpa perlu Firebase Storage.
+  function compressImageFile(file, maxWidth, quality){
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Gagal membaca file'));
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('File bukan gambar yang valid'));
+        img.onload = () => {
+          const scale = Math.min(1, maxWidth / img.width);
+          const w = Math.max(1, Math.round(img.width * scale));
+          const h = Math.max(1, Math.round(img.height * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  photoFileInput.addEventListener('change', async () => {
+    const file = photoFileInput.files[0];
+    if(!file) return;
+    photoUploadStatus.textContent = 'Memproses foto...';
+    try{
+      let quality = 0.72;
+      let dataUrl = await compressImageFile(file, 900, quality);
+      // Kalau masih terlalu besar, turunkan kualitas bertahap.
+      while(dataUrl.length > 700000 && quality > 0.35){
+        quality -= 0.12;
+        dataUrl = await compressImageFile(file, 900, quality);
+      }
+      if(dataUrl.length > 900000){
+        photoUploadStatus.textContent = 'Foto masih terlalu besar, coba foto lain yang lebih sederhana.';
+        return;
+      }
+      photoInput.value = dataUrl;
+      updatePhotoPreview();
+      const kb = Math.round(dataUrl.length / 1024);
+      photoUploadStatus.textContent = 'Foto siap dipakai (~' + kb + ' KB).';
+    }catch(err){
+      photoUploadStatus.textContent = 'Gagal memproses foto: ' + err.message;
+    }finally{
+      photoFileInput.value = '';
+    }
+  });
+
+  photoInput.addEventListener('input', () => { photoUploadStatus.textContent = photoUploadStatusDefault; });
+
+  function togglePriceFields(){
+    const mode = document.querySelector('input[name="f_priceMode"]:checked').value;
+    wrapPrice.classList.toggle('hidden', mode !== 'fixed');
+    wrapContactText.classList.toggle('hidden', mode === 'fixed');
+  }
+  document.querySelectorAll('input[name="f_priceMode"]').forEach(r => r.addEventListener('change', togglePriceFields));
+
+  function updatePhotoPreview(){
+    const url = photoInput.value.trim();
+    photoPreview.innerHTML = url ? '<img src="'+escapeHtml(url)+'" alt="">' : 'Belum ada foto';
+  }
+  photoInput.addEventListener('input', updatePhotoPreview);
+
+  function openForm(product){
+    prodForm.reset();
+    document.getElementById('f_id').value = product ? product.id : '';
+    formTitle.textContent = product ? 'Edit Produk' : 'Tambah Produk';
+    document.getElementById('f_kicker').value = product ? product.kicker : '';
+    document.getElementById('f_name').value = product ? product.name : '';
+    document.getElementById('f_desc').value = product ? product.desc : '';
+    document.getElementById('f_badge').value = product ? product.badge : '';
+    document.getElementById('f_rating').value = product ? product.rating : '5.0';
+    document.getElementById('f_location').value = product ? product.location : 'Jakarta';
+    document.getElementById('f_photo').value = product ? product.photo : '';
+    document.getElementById('f_waNumber').value = product ? product.waNumber : '';
+    document.getElementById('f_waMessage').value = product ? product.waMessage : 'Halo Amora Global, saya ingin memesan {nama}';
+    document.getElementById('f_price').value = product ? product.price : '';
+    document.getElementById('f_contactText').value = product ? product.contactText : 'Hubungi untuk harga';
+    const mode = product ? product.priceMode : 'contact';
+    document.querySelector('input[name="f_priceMode"][value="'+mode+'"]').checked = true;
+    togglePriceFields();
+    updatePhotoPreview();
+    photoUploadStatus.textContent = photoUploadStatusDefault;
+    formPanel.classList.add('open');
+    formPanel.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  function closeForm(){
+    formPanel.classList.remove('open');
+  }
+
+  document.getElementById('addBtn').addEventListener('click', () => openForm(null));
+  document.getElementById('cancelFormBtn').addEventListener('click', closeForm);
+
+  prodForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const id = document.getElementById('f_id').value;
+    const mode = document.querySelector('input[name="f_priceMode"]:checked').value;
+    const data = {
+      kicker: document.getElementById('f_kicker').value.trim(),
+      name: document.getElementById('f_name').value.trim(),
+      desc: document.getElementById('f_desc').value.trim(),
+      badge: document.getElementById('f_badge').value.trim(),
+      priceMode: mode,
+      price: document.getElementById('f_price').value.trim(),
+      contactText: document.getElementById('f_contactText').value.trim() || 'Hubungi untuk harga',
+      rating: document.getElementById('f_rating').value.trim() || '5.0',
+      location: document.getElementById('f_location').value.trim(),
+      photo: document.getElementById('f_photo').value.trim(),
+      waNumber: document.getElementById('f_waNumber').value.trim(),
+      waMessage: document.getElementById('f_waMessage').value.trim() || 'Halo Amora Global, saya ingin memesan {nama}'
+    };
+    const submitBtn = prodForm.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    try{
+      if(id){ await updateProduct(id, data); }
+      else{ await addProduct(data); }
+      closeForm();
+    }catch(err){
+      alert('Gagal menyimpan: ' + err.message);
+    }finally{
+      submitBtn.disabled = false;
+    }
+  });
+
+  // ---------- RESET / SEED ----------
+  document.getElementById('resetBtn').addEventListener('click', async () => {
+    if(!confirm('Hapus semua produk saat ini dan kembalikan ke 3 produk default? Tindakan ini tidak bisa dibatalkan.')) return;
+    const resetBtn = document.getElementById('resetBtn');
+    resetBtn.disabled = true;
+    try{
+      await Promise.all(products.map(p => deleteProduct(p.id)));
+      const defaults = (typeof AMORA_DEFAULT_PRODUCTS !== 'undefined') ? AMORA_DEFAULT_PRODUCTS : [];
+      for(let i = 0; i < defaults.length; i++){
+        const { id, ...rest } = defaults[i];
+        await addProduct(rest);
+      }
+    }catch(err){
+      alert('Gagal reset: ' + err.message);
+    }finally{
+      resetBtn.disabled = false;
+    }
+  });
+
+  // ---------- EXPORT ----------
+  const exportBox = document.getElementById('exportBox');
+  const exportText = document.getElementById('exportText');
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    exportBox.classList.toggle('open');
+    if(exportBox.classList.contains('open')){
+      exportText.value = JSON.stringify(products, null, 2);
+    }
+  });
+  document.getElementById('copyBtn').addEventListener('click', () => {
+    exportText.select();
+    const status = document.getElementById('copyStatus');
+    navigator.clipboard.writeText(exportText.value).then(() => {
+      status.textContent = 'Tersalin!';
+      setTimeout(() => status.textContent = '', 2000);
+    }).catch(() => {
+      document.execCommand('copy');
+      status.textContent = 'Tersalin!';
+      setTimeout(() => status.textContent = '', 2000);
+    });
+  });
+</script>
+
+</body>
+</html>

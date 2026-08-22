@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PT Amora Global Distributor — Distributor Buah Kaleng</title>
+<meta name="description" content="PT Amora Global Distributor — distributor resmi buah kaleng Herring Lychee, Red Boat Lychee, dan produk buah kaleng lainnya ke seluruh Indonesia.">
+<link rel="icon" type="image/png" href="assets/amora-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="assets/products.js"></script>
+<script src="assets/site-settings.js"></script>
+<script type="module" src="assets/site-catalog.js"></script>
+<script type="module" src="assets/site-contact.js"></script>
+<script type="module" src="assets/site-inquiry.js"></script>
+<style>
+  :root{
+    --navy-950:#0a1c2e;
+    --navy-900:#0f2942;
+    --navy-800:#173a58;
+    --ink-900:#0f2942;
+    --ink-600:#4a5c6b;
+    --ink-400:#8a959c;
+    --paper-50:#ffffff;
+    --paper-100:#eef6f3;
+    --line:#e1ece7;
+    --line-dark:rgba(255,255,255,0.14);
+    --blue-600:#1f6fb2;
+    --teal-500:#2a9d92;
+    --green-600:#2e9e5b;
+    --brass-500:#a9863f;
+    --grad-brand: linear-gradient(100deg, var(--blue-600), var(--teal-500) 55%, var(--green-600));
+    --grad-brand-deep: linear-gradient(120deg, #123f66 0%, #1c6b63 52%, #1f6b3f 100%);
+
+    --font-display:'Fraunces', serif;
+    --font-body:'Inter', sans-serif;
+    --maxw:1180px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--paper-50); color:var(--ink-900);
+    font-family:var(--font-body); line-height:1.65; -webkit-font-smoothing:antialiased;
+    font-size:16px;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;}
+  h1,h2,h3{font-family:var(--font-body); margin:0; font-weight:700; letter-spacing:-0.02em;}
+  p{margin:0;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 32px;}
+  .eyebrow{
+    font-family:var(--font-body); font-weight:600; text-transform:uppercase;
+    letter-spacing:0.22em; font-size:11.5px; display:flex; align-items:center; gap:12px;
+  }
+  .eyebrow::before{content:""; width:26px; height:1px; background:currentColor; opacity:0.5;}
+  :focus-visible{outline:2px solid var(--teal-500); outline-offset:3px;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 32px; max-width:var(--maxw); margin:0 auto;
+  }
+  .logo{display:flex; align-items:center; gap:12px; text-decoration:none;}
+  .logo img{height:60px; width:auto; display:block;}
+  nav.links{display:flex; align-items:center; gap:40px;}
+  nav.links a:not(.btn){
+    color:var(--ink-900); text-decoration:none; font-size:13px; font-weight:600;
+    text-transform:uppercase; letter-spacing:0.08em;
+    opacity:0.72; transition:opacity .2s;
+    padding-bottom:2px; border-bottom:1px solid transparent;
+  }
+  nav.links a:not(.btn):hover{opacity:1; border-bottom-color:var(--ink-900);}
+  .btn{
+    font-family:var(--font-body); font-weight:600; font-size:13px;
+    letter-spacing:0.02em;
+    padding:13px 26px; border-radius:999px; border:1px solid var(--navy-900); cursor:pointer;
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    transition:transform .15s ease, box-shadow .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+    text-transform:none; opacity:1 !important;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-brand{background:var(--grad-brand); color:#fff; border-color:transparent; box-shadow:0 8px 20px rgba(31,111,178,0.28);}
+  .btn-brand:hover{box-shadow:0 10px 26px rgba(31,111,178,0.36);}
+  .btn-outline{background:transparent; color:var(--navy-900); border:1.5px solid var(--line);}
+  .btn-outline:hover{border-color:var(--teal-500); color:var(--teal-500);}
+  .btn-outline-light{background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.4);}
+  .btn-outline-light:hover{border-color:#fff; background:rgba(255,255,255,0.06);}
+  .navtoggle{display:none; background:none; border:none; color:var(--navy-900); font-size:24px; cursor:pointer;}
+
+  @media (max-width:900px){
+    nav.links{
+      position:absolute; top:100%; left:0; right:0; background:var(--paper-50);
+      flex-direction:column; align-items:flex-start; padding:20px 32px 28px; gap:18px;
+      border-bottom:1px solid var(--line); box-shadow:0 16px 28px rgba(15,41,66,0.08);
+      display:none;
+    }
+    nav.links.open{display:flex;}
+    .navtoggle{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:88px 0 76px; position:relative; overflow:hidden;
+    background:
+      radial-gradient(ellipse 900px 500px at 8% -8%, rgba(31,111,178,0.09), transparent),
+      radial-gradient(ellipse 900px 500px at 96% 12%, rgba(46,158,91,0.11), transparent),
+      var(--paper-50);
+  }
+  .hero .wrap{display:grid; grid-template-columns:1.08fr 0.92fr; gap:60px; align-items:center;}
+  .hero .eyebrow{color:var(--teal-500);}
+  .hero h1{
+    font-size:clamp(36px,4.8vw,56px); line-height:1.08; margin:22px 0 24px; color:var(--navy-950);
+    font-weight:800;
+  }
+  .hero h1 em{
+    font-style:normal; font-weight:800;
+    background:var(--grad-brand); -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p.lead{font-size:17px; color:var(--ink-600); max-width:48ch; margin-bottom:36px;}
+  .hero .ctas{display:flex; gap:16px; flex-wrap:wrap;}
+  .hero-art{position:relative;}
+  .hero-frame{
+    border:1px solid var(--line); border-radius:2px; padding:36px;
+    background:var(--paper-100); position:relative;
+  }
+  .hero-frame svg{width:100%; height:auto;}
+  .logo-showcase{
+    aspect-ratio:1/1; border-radius:50%; border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; padding:14%;
+    background:radial-gradient(circle at 50% 42%, #ffffff 0%, var(--paper-100) 78%);
+  }
+  .logo-showcase img{width:100%; height:auto;}
+  .hero-frame .fig-cap{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-top:22px; padding-top:16px; border-top:1px solid var(--line);
+  }
+  .hero-frame .fig-cap span{font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-400); font-weight:600;}
+  .hero-frame .fig-cap b{font-family:var(--font-body); font-style:normal; font-weight:700; font-size:14px; color:var(--navy-900);}
+
+  @media (max-width:920px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .hero-art{max-width:420px;}
+  }
+
+  .rule{height:1px; background:var(--line);}
+  .rule-dark{height:1px; background:var(--line-dark);}
+
+  /* ---------- STATEMENT BAND ---------- */
+  .statement{padding:70px 0; background:var(--paper-100); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .statement .wrap{max-width:820px; text-align:center;}
+  .statement blockquote{
+    font-family:var(--font-display); font-style:italic; font-weight:400;
+    font-size:clamp(21px,2.6vw,30px); line-height:1.5; color:var(--navy-950); margin:0;
+  }
+  .statement cite{
+    display:block; margin-top:22px; font-style:normal; font-size:11.5px; letter-spacing:0.16em;
+    text-transform:uppercase; color:var(--ink-400); font-weight:600;
+  }
+
+  section{padding:96px 0;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head .eyebrow{margin-bottom:18px; color:var(--teal-500);}
+  .section-head h2{font-size:clamp(28px,3.4vw,38px); color:var(--navy-950); font-weight:800;}
+  .section-head p{margin-top:16px; font-size:16px; color:var(--ink-600);}
+
+  /* ---------- PROFILE ---------- */
+  .profile{background:var(--paper-50);}
+  .profile-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:64px; align-items:start;}
+  .profile-copy p{color:var(--ink-600); font-size:16px; margin-bottom:18px;}
+  .profile-copy strong{color:var(--navy-950); font-weight:700;}
+  .stat-row{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:36px;}
+  .stat{background:var(--paper-100); border-radius:14px; padding:20px 18px;}
+  .stat b{
+    font-family:var(--font-body); font-weight:800; font-size:28px; display:block; margin-bottom:4px;
+    background:var(--grad-brand); -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .stat span{font-size:11.5px; color:var(--ink-600); text-transform:uppercase; letter-spacing:0.08em; font-weight:600;}
+
+  .profile-visual{border:1px solid var(--line); border-radius:2px; padding:38px; background:var(--paper-100);}
+  .profile-visual svg{width:100%;height:auto;}
+  .profile-visual .caption{color:var(--ink-600); font-size:12px; letter-spacing:0.08em; text-transform:uppercase; font-weight:600; margin-top:20px; text-align:center;}
+
+  @media (max-width:920px){ .profile-grid{grid-template-columns:1fr;} .stat-row{grid-template-columns:1fr 1fr 1fr;} }
+  @media (max-width:520px){ .stat-row{grid-template-columns:1fr 1fr;} }
+
+  /* ---------- PRODUCTS ---------- */
+  .products{background:var(--paper-100); color:var(--ink-900);}
+  .products .eyebrow{color:var(--teal-500);}
+  .products .section-head h2{color:var(--navy-950);}
+  .products .section-head p{color:var(--ink-600);}
+  .plates-wrap{position:relative; max-width:440px; margin:0 auto;}
+  .plates{
+    display:flex; gap:1px; background:var(--line); border:1px solid var(--line);
+    overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none; cursor:grab;
+  }
+  .plates::-webkit-scrollbar{display:none;}
+  .plate{
+    background:#fff; position:relative;
+    display:flex; flex-direction:column;
+    flex:0 0 100%; scroll-snap-align:start;
+    color:var(--ink-900); overflow:hidden;
+  }
+  @media (min-width:640px){ .plate{flex:0 0 100%;} }
+  @media (min-width:920px){ .plate{flex:0 0 100%;} }
+
+  .p-photo{position:relative; aspect-ratio:4/3; background:var(--paper-100); overflow:hidden;}
+  .p-photo img{width:100%; height:100%; object-fit:cover; display:block;}
+  .p-photo .p-placeholder{
+    width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:10px; color:var(--ink-400); background:linear-gradient(160deg,var(--paper-100),var(--paper-50));
+  }
+  .p-photo .p-placeholder svg{width:40px;height:40px; opacity:0.5;}
+  .p-photo .p-placeholder span{font-size:11px; letter-spacing:0.08em; text-transform:uppercase; font-weight:600;}
+  .p-badge{
+    position:absolute; top:14px; left:14px; background:#ffd23f; color:#3a2a05;
+    font-size:11px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;
+    padding:6px 12px; border-radius:4px; box-shadow:0 4px 10px rgba(0,0,0,0.15);
+  }
+  .p-body{padding:24px 26px 26px; display:flex; flex-direction:column; flex:1;}
+  .p-kicker{font-weight:600; text-transform:uppercase; letter-spacing:0.12em; font-size:10px; color:var(--ink-400); margin-bottom:8px;}
+  .p-name{font-size:20px; font-weight:500; color:var(--navy-950); margin-bottom:10px; line-height:1.25;}
+  .p-desc{font-size:13.5px; color:var(--ink-600); margin-bottom:16px;}
+  .p-price{font-family:var(--font-display); font-style:italic; font-size:21px; color:#c2452f; margin-bottom:14px;}
+  .p-price.enquire{font-style:normal; font-size:14px; font-weight:600; color:var(--teal-500); font-family:var(--font-body); text-transform:uppercase; letter-spacing:0.06em;}
+  .p-meta{display:flex; align-items:center; gap:16px; font-size:12.5px; color:var(--ink-600); margin-bottom:20px; flex-wrap:wrap;}
+  .p-meta .item{display:flex; align-items:center; gap:5px;}
+  .p-meta svg{width:14px; height:14px; flex:none;}
+  .p-order{
+    margin-top:auto; display:flex; align-items:center; justify-content:center; gap:8px;
+    background:var(--grad-brand); color:#fff; text-decoration:none; font-weight:600; font-size:14px;
+    padding:13px 18px; border-radius:999px; transition:box-shadow .2s, transform .15s;
+    box-shadow:0 8px 20px rgba(31,111,178,0.28);
+  }
+  .p-order:hover{box-shadow:0 10px 26px rgba(31,111,178,0.36); transform:translateY(-1px);}
+  .p-order svg{width:16px;height:16px;}
+  .plate{transition:transform .2s ease, box-shadow .2s ease;}
+  .plate:hover{transform:translateY(-4px); box-shadow:0 20px 40px rgba(15,41,66,0.18); z-index:2;}
+
+  .plates-nav{display:flex; align-items:center; justify-content:center; gap:14px; margin-top:28px;}
+  .plates-arrow{
+    width:44px; height:44px; border-radius:50%; border:1px solid var(--line);
+    background:#fff; color:var(--navy-900); cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition:background .2s, border-color .2s, opacity .2s;
+  }
+  .plates-arrow:hover{background:var(--paper-100); border-color:var(--teal-500);}
+  .plates-arrow:disabled{opacity:0.3; cursor:default;}
+  .plates-arrow:disabled:hover{background:#fff; border-color:var(--line);}
+  .plates-arrow svg{width:18px;height:18px;}
+  .plates-dots{display:flex; gap:8px; margin-left:6px;}
+  .plates-dots span{width:6px; height:6px; border-radius:50%; background:rgba(15,41,66,0.2); transition:background .2s, width .2s;}
+  .plates-dots span.active{background:var(--teal-500); width:18px; border-radius:3px;}
+
+  /* ---------- WHY US ---------- */
+  .why{background:var(--paper-50);}
+  .why-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:4px;}
+  .why-item{background:var(--paper-100); padding:36px 28px;}
+  .why-item .icon{width:34px;height:34px; margin-bottom:22px; color:var(--navy-900);}
+  .why-item h3{font-size:17px; margin-bottom:10px; color:var(--navy-950); font-weight:600; font-family:var(--font-body); letter-spacing:-0.005em;}
+  .why-item p{font-size:14px; color:var(--ink-600);}
+  @media (max-width:920px){ .why-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .why-grid{grid-template-columns:1fr;} }
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--grad-brand-deep); color:#fff; position:relative; overflow:hidden;}
+  .contact .eyebrow{color:rgba(255,255,255,0.55);}
+  .contact .section-head h2{color:#fbfaf6;}
+  .contact-grid{display:grid; grid-template-columns:0.85fr 1.15fr; gap:70px;}
+  .contact-info .row{display:flex; gap:18px; margin-bottom:30px; padding-bottom:26px; border-bottom:1px solid var(--line-dark);}
+  .contact-info .row:last-child{border-bottom:none;}
+  .contact-info .row .ic{width:20px; flex:none; padding-top:3px;}
+  .contact-info .row h3{font-size:11px; text-transform:uppercase; letter-spacing:0.12em; color:rgba(255,255,255,0.5); margin-bottom:8px; font-family:var(--font-body); font-weight:600;}
+  .contact-info .row p{font-size:16px; color:#fbfaf6; font-family:var(--font-body); font-weight:600;}
+  .contact-info .row a{text-decoration:none; color:#fbfaf6;}
+  .contact-info .row a:hover{color:var(--teal-500);}
+  .map-embed{
+    margin-top:4px; border-radius:14px; overflow:hidden; border:1px solid var(--line-dark);
+    aspect-ratio:16/10; background:var(--navy-800);
+  }
+  .map-embed iframe{display:block; filter:grayscale(0.15) contrast(1.02);}
+
+  form.contact-form{}
+  .field{margin-bottom:24px;}
+  .field label{display:block; font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:10px; color:rgba(255,255,255,0.5);}
+  .field input, .field textarea{
+    width:100%; padding:10px 2px 12px; border:none; border-bottom:1px solid var(--line-dark);
+    font-family:var(--font-body); font-size:15px; background:transparent; color:#fff;
+  }
+  .field input::placeholder, .field textarea::placeholder{color:rgba(255,255,255,0.32);}
+  .field textarea{min-height:88px; resize:vertical;}
+  .field input:focus, .field textarea:focus{border-bottom-color:var(--teal-500); outline:none;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  @media (max-width:920px){ .contact-grid{grid-template-columns:1fr; gap:48px;} }
+  @media (max-width:520px){ .form-row{grid-template-columns:1fr;} }
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--grad-brand-deep); color:rgba(255,255,255,0.6); position:relative;}
+  footer::before{
+    content:""; display:block; height:1px;
+    background:rgba(255,255,255,0.18);
+  }
+  .footer-main{display:grid; grid-template-columns:1.3fr 0.9fr 0.9fr 1.1fr; gap:48px; padding:64px 0 48px;}
+  .footer-brand .footer-logo{display:flex; align-items:center; gap:12px; margin-bottom:18px;}
+  .footer-logo img{height:52px; width:auto;}
+  .footer-logo span{color:#fbfaf6; font-family:var(--font-body); font-style:normal; font-weight:700; font-size:16px;}
+  .footer-brand p{font-size:13.5px; line-height:1.7; color:rgba(255,255,255,0.5); max-width:34ch; margin-bottom:24px;}
+  .footer-social{display:flex; gap:10px;}
+  .footer-social a{
+    width:36px; height:36px; border-radius:50%; border:1px solid var(--line-dark);
+    display:flex; align-items:center; justify-content:center; text-decoration:none;
+    color:rgba(255,255,255,0.7); transition:border-color .2s, color .2s, background .2s;
+  }
+  .footer-social a:hover{border-color:rgba(255,255,255,0.5); color:#fff; background:rgba(255,255,255,0.06);}
+  .footer-social svg{width:16px; height:16px;}
+
+  .footer-col h4{
+    font-size:11px; text-transform:uppercase; letter-spacing:0.14em; font-weight:700;
+    color:rgba(255,255,255,0.85); margin-bottom:22px;
+  }
+  .footer-col ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:13px;}
+  .footer-col a{text-decoration:none; color:rgba(255,255,255,0.55); font-size:13.5px; transition:color .2s;}
+  .footer-col a:hover{color:#fff;}
+  .footer-col address{font-style:normal; font-size:13.5px; line-height:1.8; color:rgba(255,255,255,0.55);}
+  .footer-col .fc-item{display:flex; gap:10px; align-items:flex-start;}
+  .footer-col .fc-item svg{width:15px; height:15px; margin-top:2px; flex:none; opacity:0.6;}
+
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+    padding:22px 0 32px; border-top:1px solid var(--line-dark); font-size:12px; color:rgba(255,255,255,0.4);
+  }
+  .footer-bottom .flegal{display:flex; gap:22px;}
+  .footer-bottom .flegal a{color:rgba(255,255,255,0.4); text-decoration:none;}
+  .footer-bottom .flegal a:hover{color:rgba(255,255,255,0.8);}
+
+  @media (max-width:920px){
+    .footer-main{grid-template-columns:1fr 1fr; row-gap:40px;}
+  }
+  @media (max-width:560px){
+    .footer-main{grid-template-columns:1fr;}
+    .footer-bottom{flex-direction:column; align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a href="#top" class="logo">
+      <img src="assets/amora-logo-crop.png" alt="Amora Global Distribution">
+    </a>
+    <button class="navtoggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">&#9776;</button>
+    <nav class="links" id="navLinks">
+      <a href="#profil">Profil</a>
+      <a href="#produk">Produk</a>
+      <a href="#keunggulan">Keunggulan</a>
+      <a href="#kontak">Kontak</a>
+      <a href="#kontak" class="btn btn-brand">Hubungi Kami</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">PT Amora Global Distributor</p>
+        <h1>Distribusi buah kaleng<br>yang <em>terpercaya</em>, rapi,<br>dan merata.</h1>
+        <p class="lead">Kami menghubungkan produsen buah kaleng — dari Herring Lychee hingga Red Boat Lychee — dengan ritel, horeca, dan grosir di seluruh Indonesia, melalui rantai distribusi yang terjaga dari gudang sampai rak toko.</p>
+        <div class="ctas">
+          <a href="#produk" class="btn btn-brand">Lihat Katalog Produk</a>
+          <a href="#kontak" class="btn btn-outline">Jadi Mitra Distribusi</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-frame">
+          <div class="logo-showcase">
+            <img src="assets/amora-logo-crop.png" alt="Amora Global Distribution">
+          </div>
+          <div class="fig-cap">
+            <span>PT Amora Global Distributor</span>
+            <b>Distributor Buah Kaleng</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="statement">
+    <div class="wrap">
+      <blockquote>&ldquo;Kepercayaan mitra kami dibangun dari hal yang sederhana — kaleng yang utuh, stok yang tepat waktu, dan komunikasi yang jujur.&rdquo;</blockquote>
+      <cite>PT Amora Global Distributor</cite>
+    </div>
+  </div>
+
+  <!-- PROFIL -->
+  <section class="profile" id="profil">
+    <div class="wrap">
+      <div class="profile-grid">
+        <div>
+          <div class="section-head" style="margin-bottom:30px;">
+            <p class="eyebrow">Profil Perusahaan</p>
+            <h2>Mitra distribusi buah kaleng untuk bisnis Anda</h2>
+          </div>
+          <div class="profile-copy">
+            <p>PT Amora Global Distributor adalah perusahaan distributor yang berfokus pada produk buah kaleng, mulai dari leci kalengan seperti <strong>Herring Lychee</strong> dan <strong>Red Boat Lychee</strong>, hingga lini buah kaleng lain untuk kebutuhan ritel, horeca, dan industri makanan-minuman.</p>
+            <p>Kami menjembatani produsen dan pelaku usaha dengan sistem distribusi yang rapi: stok yang selalu terpantau, pengiriman yang terjadwal, dan kualitas produk yang dijaga sejak dari gudang hingga sampai di tangan mitra.</p>
+          </div>
+          <div class="stat-row">
+            <div class="stat"><b>500+</b><span>Mitra Toko &amp; Ritel</span></div>
+            <div class="stat"><b>20+</b><span>Kota Terjangkau</span></div>
+            <div class="stat"><b>2</b><span>Brand Andalan Leci</span></div>
+          </div>
+        </div>
+        <div class="profile-visual">
+          <svg viewBox="0 0 380 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g fill="none" stroke="#173a58" stroke-width="1.4">
+              <rect x="30" y="180" width="90" height="70" rx="2"/>
+              <rect x="130" y="150" width="90" height="100" rx="2"/>
+              <rect x="230" y="120" width="90" height="130" rx="2"/>
+            </g>
+            <g fill="#173a58">
+              <rect x="30" y="180" width="90" height="10"/>
+              <rect x="130" y="150" width="90" height="10"/>
+              <rect x="230" y="120" width="90" height="10"/>
+            </g>
+            <g fill="none" stroke="#a9863f" stroke-width="1.2">
+              <circle cx="75" cy="215" r="14"/>
+              <circle cx="175" cy="200" r="14"/>
+              <circle cx="275" cy="185" r="14"/>
+            </g>
+            <path d="M20 260 H340" stroke="#0f2942" stroke-width="1" opacity="0.3"/>
+            <path d="M10 32 H370" stroke="#c9c2af" stroke-width="1" stroke-dasharray="2 6" opacity="0.7"/>
+            <path d="M10 60 H370" stroke="#c9c2af" stroke-width="1" stroke-dasharray="2 6" opacity="0.5"/>
+          </svg>
+          <p class="caption">Gudang &amp; Distribusi Amora Global</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- PRODUK -->
+  <section class="products" id="produk">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Katalog Produk</p>
+        <h2>Buah kaleng yang kami distribusikan</h2>
+        <p>Dua brand leci andalan kami, ditambah lini buah kaleng lain untuk melengkapi rak toko dan kebutuhan horeca Anda.</p>
+      </div>
+    </div>
+    <div class="wrap" style="padding:0 32px;">
+      <div class="plates-wrap">
+      <div class="plates" id="platesTrack"></div>
+      <div class="plates-nav">
+        <div class="plates-dots" id="platesDots"></div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEUNGGULAN -->
+  <section class="why" id="keunggulan">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Kenapa Amora Global</p>
+        <h2>Distribusi yang bisa diandalkan</h2>
+      </div>
+    </div>
+    <div class="wrap" style="padding:0 32px;">
+      <div class="why-grid">
+        <div class="why-item">
+          <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="16" width="32" height="16" rx="2"/><path d="M10 16v-6h20v6"/><circle cx="14" cy="34" r="2.6"/><circle cx="26" cy="34" r="2.6"/></svg>
+          <h3>Jaringan Distribusi Luas</h3>
+          <p>Menjangkau ritel, grosir, dan pelaku horeca di berbagai kota dengan jadwal kirim yang teratur.</p>
+        </div>
+        <div class="why-item">
+          <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 4C12 10 8 17 8 24a12 12 0 0 0 24 0c0-7-4-14-12-20Z"/></svg>
+          <h3>Kualitas Terjaga</h3>
+          <p>Setiap batch produk dicek sebelum dikirim, memastikan kaleng utuh dan kualitas isi tetap terjamin.</p>
+        </div>
+        <div class="why-item">
+          <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="10" width="30" height="22" rx="2"/><path d="M5 17h30"/></svg>
+          <h3>Stok Selalu Tersedia</h3>
+          <p>Manajemen inventori yang rapi supaya pesanan mitra selalu bisa dipenuhi tepat waktu.</p>
+        </div>
+        <div class="why-item">
+          <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="20" cy="20" r="15"/><path d="M13 20l5 5 9-10"/></svg>
+          <h3>Kerja Sama Mudah</h3>
+          <p>Proses jadi mitra distribusi yang sederhana, dengan komunikasi langsung dan responsif.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <section class="contact" id="kontak">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Hubungi Kami</p>
+        <h2>Mulai kerja sama dengan Amora Global</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="row">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M3 6l9 6 9-6" stroke="#fff" stroke-width="1.4" fill="none" opacity="0.7"/><rect x="3" y="5" width="18" height="14" rx="1" stroke="#fff" stroke-width="1.4" opacity="0.7"/></svg></div>
+            <div>
+              <h3>Email</h3>
+              <p><a href="mailto:info@amoraglobal.co.id" data-bind="email">info@amoraglobal.co.id</a></p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M6 3l3 5-2 2c1 3 3 5 6 6l2-2 5 3v3c0 1-1 2-2 2C10 22 2 14 2 6c0-1 1-2 2-2h2z" stroke="#fff" stroke-width="1.4" opacity="0.7"/></svg></div>
+            <div>
+              <h3>Telepon / WhatsApp</h3>
+              <p><a href="tel:+628000000000" data-bind="phone">+62 800-0000-000</a></p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2C7 2 4 5.6 4 10c0 6 8 12 8 12s8-6 8-12c0-4.4-3-8-8-8z" stroke="#fff" stroke-width="1.4" opacity="0.7"/><circle cx="12" cy="10" r="3" stroke="#fff" stroke-width="1.4" opacity="0.7"/></svg></div>
+            <div>
+              <h3>Alamat Gudang</h3>
+              <p style="font-size:16px;" data-bind="address">Jl. Distribusi Raya No. 00, Jakarta, Indonesia</p>
+            </div>
+          </div>
+          <div class="map-embed">
+            <iframe
+              data-bind="map"
+              src="https://www.google.com/maps?q=Jl.+Distribusi+Raya+No.+00,+Jakarta,+Indonesia&output=embed"
+              width="100%" height="100%" style="border:0;" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Lokasi Gudang Amora Global Distributor"></iframe>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="field">
+              <label for="nama">Nama</label>
+              <input id="nama" type="text" placeholder="Nama Anda" required>
+            </div>
+            <div class="field">
+              <label for="perusahaan">Nama Toko / Perusahaan</label>
+              <input id="perusahaan" type="text" placeholder="Opsional">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="telp">No. Telepon / WhatsApp</label>
+              <input id="telp" type="tel" placeholder="08xx-xxxx-xxxx" required>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" type="email" placeholder="nama@email.com">
+            </div>
+          </div>
+          <div class="field">
+            <label for="pesan">Pesan</label>
+            <textarea id="pesan" placeholder="Ceritakan kebutuhan produk atau kerja sama Anda..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-outline-light" style="width:100%; justify-content:center; margin-top:6px;" id="contactSubmitBtn">Kirim Pesan</button>
+          <p class="hint" id="contactFormStatus" style="margin-top:10px; font-size:12.5px; color:rgba(255,255,255,0.6);"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="assets/amora-mark.png" alt="Amora Global Distribution">
+          <span>PT Amora Global Distributor</span>
+        </div>
+        <p>Distributor buah kaleng terpercaya — menghubungkan produsen dengan ritel, horeca, dan grosir di seluruh Indonesia.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3l3 5-2 2c1 3 3 5 6 6l2-2 5 3v3c0 1-1 2-2 2C10 22 2 14 2 6c0-1 1-2 2-2h2z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+          </a>
+          <a href="mailto:info@amoraglobal.co.id" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 6l9 6 9-6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="#profil">Profil Perusahaan</a></li>
+          <li><a href="#produk">Katalog Produk</a></li>
+          <li><a href="#keunggulan">Keunggulan Kami</a></li>
+          <li><a href="#kontak">Hubungi Kami</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Produk</h4>
+        <ul>
+          <li><a href="#produk">Herring Lychee</a></li>
+          <li><a href="#produk">Red Boat Lychee</a></li>
+          <li><a href="#produk">Buah Kaleng Lain</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <ul>
+          <li class="fc-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></svg>
+            <address data-bind="address">Jl. Distribusi Raya No. 00, Jakarta, Indonesia</address>
+          </li>
+          <li class="fc-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l3 5-2 2c1 3 3 5 6 6l2-2 5 3v3c0 1-1 2-2 2C10 22 2 14 2 6c0-1 1-2 2-2h2z"/></svg>
+            <a href="tel:+628000000000" data-bind="phone">+62 800-0000-000</a>
+          </li>
+          <li class="fc-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 6l9 6 9-6"/></svg>
+            <a href="mailto:info@amoraglobal.co.id" data-bind="email">info@amoraglobal.co.id</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 PT Amora Global Distributor. Seluruh hak cipta dilindungi.</span>
+      <nav class="flegal">
+        <a href="#top">Kembali ke Atas</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Product carousel — dibungkus jadi fungsi global supaya bisa dipanggil ulang
+  // setiap kali data produk berubah (real-time dari Firestore).
+  let amoraCarouselCleanup = null;
+
+  window.amoraRenderCatalog = function(productList){
+    window.amoraLastProductList = productList;
+    const track = document.getElementById('platesTrack');
+    const dotsWrap = document.getElementById('platesDots');
+    if(!track) return;
+
+    // Bersihkan listener/timer dari render sebelumnya supaya tidak dobel.
+    if(amoraCarouselCleanup){ amoraCarouselCleanup(); amoraCarouselCleanup = null; }
+
+    function escapeHtml(str){
+      return String(str == null ? '' : str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+    }
+
+    function cardHTML(p){
+      const photo = p.photo
+        ? '<img src="'+escapeHtml(p.photo)+'" alt="'+escapeHtml(p.name)+'">'
+        : '<div class="p-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="7" width="14" height="14" rx="1"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>Foto Produk Menyusul</span></div>';
+      const badge = p.badge ? '<span class="p-badge">'+escapeHtml(p.badge)+'</span>' : '';
+      const priceLine = (p.priceMode === 'fixed' && p.price)
+        ? '<p class="p-price">'+escapeHtml(p.price)+'</p>'
+        : '<p class="p-price enquire">'+escapeHtml(p.contactText || 'Hubungi untuk harga')+'</p>';
+      const waHref = (typeof window.amoraWaLink === 'function') ? window.amoraWaLink(p) : '#';
+      return ''
+        + '<article class="plate">'
+        + '  <div class="p-photo">'+badge+photo+'</div>'
+        + '  <div class="p-body">'
+        + '    <p class="p-kicker">'+escapeHtml(p.kicker)+'</p>'
+        + '    <h3 class="p-name">'+escapeHtml(p.name)+'</h3>'
+        + '    <p class="p-desc">'+escapeHtml(p.desc)+'</p>'
+        + priceLine
+        + '    <div class="p-meta">'
+        + '      <span class="item"><svg viewBox="0 0 24 24" fill="#f5a623" stroke="none"><path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 6.9L12 17.9 5.8 21.1l1.4-6.9L2 9.4l7-.9z"/></svg>'+escapeHtml(p.rating || '5.0')+'</span>'
+        + '      <span class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></svg>'+escapeHtml(p.location || '')+'</span>'
+        + '    </div>'
+        + '    <a class="p-order" href="'+waHref+'" target="_blank" rel="noopener">'
+        + '      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3l3 5-2 2c1 3 3 5 6 6l2-2 5 3v3c0 1-1 2-2 2C10 22 2 14 2 6c0-1 1-2 2-2h2z"/></svg>'
+        + '      Pesan Sekarang'
+        + '    </a>'
+        + '  </div>'
+        + '</article>';
+    }
+
+    track.innerHTML = productList.map(cardHTML).join('');
+    dotsWrap.innerHTML = '';
+
+    const cards = Array.from(track.children);
+    if(cards.length === 0) return;
+
+    cards.forEach((_, i) => {
+      const d = document.createElement('span');
+      if(i === 0) d.classList.add('active');
+      dotsWrap.appendChild(d);
+    });
+    const dots = Array.from(dotsWrap.children);
+
+    function update(){
+      const idx = Math.round(track.scrollLeft / track.clientWidth);
+      dots.forEach((d,i) => d.classList.toggle('active', i === Math.min(idx, dots.length-1)));
+    }
+
+    function scrollByCard(dir){
+      const cardWidth = cards[0].getBoundingClientRect().width;
+      track.scrollBy({left: dir * (cardWidth + 1), behavior: 'smooth'});
+    }
+
+    const dotClickHandlers = dots.map((d,i) => {
+      const handler = () => {
+        track.scrollTo({left: i * cards[0].getBoundingClientRect().width, behavior:'smooth'});
+        restartAutoplay();
+      };
+      d.addEventListener('click', handler);
+      return handler;
+    });
+
+    const scrollHandler = () => window.requestAnimationFrame(update);
+    track.addEventListener('scroll', scrollHandler);
+    window.addEventListener('resize', update);
+    update();
+
+    // Autoplay: geser otomatis setiap 3 detik
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let autoplayTimer = null;
+
+    function autoNext(){
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if(track.scrollLeft >= maxScroll - 4){
+        track.scrollTo({left:0, behavior:'smooth'});
+      } else {
+        scrollByCard(1);
+      }
+    }
+    function startAutoplay(){
+      if(prefersReducedMotion) return;
+      stopAutoplay();
+      autoplayTimer = setInterval(autoNext, 3000);
+    }
+    function stopAutoplay(){
+      if(autoplayTimer){ clearInterval(autoplayTimer); autoplayTimer = null; }
+    }
+    function restartAutoplay(){
+      stopAutoplay();
+      startAutoplay();
+    }
+
+    track.addEventListener('mouseenter', stopAutoplay);
+    track.addEventListener('mouseleave', startAutoplay);
+    track.addEventListener('touchstart', stopAutoplay, {passive:true});
+    track.addEventListener('touchend', () => setTimeout(startAutoplay, 2000));
+
+    startAutoplay();
+
+    amoraCarouselCleanup = function(){
+      stopAutoplay();
+      track.removeEventListener('scroll', scrollHandler);
+      window.removeEventListener('resize', update);
+      track.removeEventListener('mouseenter', stopAutoplay);
+      track.removeEventListener('mouseleave', startAutoplay);
+    };
+  };
+
+  // Render awal pakai data lokal (fallback) sambil menunggu Firestore merespons —
+  // site-catalog.js akan memanggil ulang amoraRenderCatalog() begitu data live datang.
+  if(typeof amoraGetProducts === 'function'){
+    window.amoraRenderCatalog(amoraGetProducts());
+  }
+</script>
+
+</body>
+</html>
