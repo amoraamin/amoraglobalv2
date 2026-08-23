@@ -68,7 +68,8 @@ export async function swapOrder(productA, productB){
 }
 
 export function amoraWaLink(product){
-  const number = (product.waNumber && product.waNumber.trim()) ? product.waNumber.trim() : AMORA_WA_DEFAULT_NUMBER;
+  const globalDefault = (typeof window !== 'undefined' && window.AMORA_WA_DEFAULT_NUMBER) ? window.AMORA_WA_DEFAULT_NUMBER : AMORA_WA_DEFAULT_NUMBER;
+  const number = (product.waNumber && product.waNumber.trim()) ? product.waNumber.trim() : globalDefault;
   const template = product.waMessage && product.waMessage.trim() ? product.waMessage : 'Halo Amora Global, saya ingin memesan {nama}';
   const text = template.replace('{nama}', product.name || '');
   return 'https://wa.me/' + number.replace(/[^0-9]/g,'') + '?text=' + encodeURIComponent(text);
